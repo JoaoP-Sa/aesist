@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="src/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="src/css/all.min.css" />
+	<link rel="stylesheet" href="src/css/auth.css" />
+	<title>Registrar</title>
+</head>
+
+<body>
+	<main>
+		<section>
+			<div class="row pt-2 pb-3 px-0 justify-content-center" style="--bs-gutter-x: 0;">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <form>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12 mt-3">
+                                        <h3 class="text-center">Registrar</h3>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="name">Nome</label>
+                                        <input type="text" name="name" id="name" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <label for="email">Email</label>
+                                        <input type="text" name="email" id="email" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <label for="password">Senha</label>
+                                        <input type="password" name="password" id="password" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <label for="confirmPassword">Confirmar Senha</label>
+                                        <input type="password" name="confirm_password" id="confirmPassword" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <p class="text-secondary">
+                                            A senha precisa atender os seguintes requisitos: <br>
+                                            <ul class="mt-1 text-secondary">
+                                                <li class="password-conditions text-danger" id="samePasswords"><small>Os 2 Campos de Senhas Precisam Ser Iguais <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                                <li class="password-conditions text-danger" id="characterLength"><small>Conter No Mínimo 8 Caracteres <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                                <li class="password-conditions text-danger" id="oneUpperLetter"><small>Conter Pelo Menos 1 Letra Maiúscula <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                                <li class="password-conditions text-danger" id="oneLowerLetter"><small>Conter Pelo Menos 1 Letra Minúscula <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                                <li class="password-conditions text-danger" id="oneNumber"><small>Conter Pelo Menos 1 Número <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                                <li class="password-conditions text-danger" id="oneSpecialCharacter"><small>Conter Pelo Menos 1 Caractere Especial (Exemplo: @, #, $...) <i class="condition-icon fa-solid fa-circle-xmark"></i></small></li>
+                                            </ul>
+                                        </p>
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <div id="tooltipDiv" data-bs-toggle="tooltip" data-bs-title="Todos os Campos Precisam Ser Preenchidos.">
+                                            <button type="submit" id="submitBtn" class="btn btn-primary w-100 rounded" disabled>Cadastrar</button>
+                                        </div>
+                                        <p class="mb-0 mt-3">
+                                            Já possui uma conta? <b><a href="{{ routePath('auth.index') }}" class="text-primary">Fazer Login</a></b>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="createURL" value="{{ routePath('auth.create') }}">
+                        </form>
+                    </div>
+                </div>
+			</div>
+		</section>
+	</main>
+
+	{% include 'components/shared-scripts.html.twig' %}
+	<script src="src/js/pages/auth/register.js"></script>
+</body>
+
+</html>

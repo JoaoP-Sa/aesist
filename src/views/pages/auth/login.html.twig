@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="src/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="src/css/all.min.css" />
+	<link rel="stylesheet" href="src/css/auth.css" />
+	<title>Login</title>
+</head>
+
+<body>
+	<main>
+		<section class="">
+			<div class="row pt-2 pb-3 px-0 justify-content-center" style="--bs-gutter-x: 0;">
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <form method="POST" action="{{ routePath('auth.authenticate') }}">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h3 class="text-center">Login</h3>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="">Usuario</label>
+                                        <input type="text" name="email" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <label for="">Senha</label>
+                                        <input type="password" name="password" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
+                                        <p class="mb-2 text-danger">{{ session.errors[0]|raw }}</p>
+                                        <button type="submit" class="btn btn-primary w-100 rounded">Entrar</button>
+                                        <p class="mb-0 mt-3">
+                                            Ainda não possui uma conta? <b><a href="{{ routePath('auth.register') }}" class="text-primary">Registre-se</a></b>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+			</div>
+		</section>
+	</main>
+	
+	{% include 'components/shared-scripts.html.twig' %}
+</body>
+
+</html>

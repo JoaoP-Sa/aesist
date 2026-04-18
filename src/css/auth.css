@@ -1,0 +1,19 @@
+@import url('./style.css');
+
+body {
+    background-image: url('../img/fight-ring.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 50%;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+section {
+    width: 100%;
+}
